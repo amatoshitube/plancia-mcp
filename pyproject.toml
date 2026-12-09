@@ -1,0 +1,33 @@
+[project]
+name = "plancia-mcp"
+version = "0.1.0"
+description = "MCP server for Plancia: 10-second AI video clips and video translation with real lip sync, pay per second in EUR, no subscription."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Plancia (Altura Labs OÜ)" }]
+keywords = ["mcp", "model-context-protocol", "ai-video", "video-generation", "video-translation", "lip-sync", "dubbing", "text-to-video", "claude", "plancia"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Video",
+    "Intended Audience :: Developers",
+]
+dependencies = ["mcp>=1.2", "httpx>=0.27"]
+
+[project.scripts]
+plancia-mcp = "plancia_mcp.server:main"
+
+[project.urls]
+Homepage = "https://plancia.io/"
+Documentation = "https://plancia.io/developers/"
+"API reference" = "https://plancia.io/sviluppatori/api.md"
+"OpenAPI" = "https://plancia.io/sviluppatori/openapi.json"
+Pricing = "https://plancia.io/pricing/"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/plancia_mcp"]
