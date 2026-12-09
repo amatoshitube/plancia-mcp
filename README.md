@@ -1,6 +1,6 @@
 # Plancia MCP server: AI video clips and video translation with lip sync
 
-MCP server for [Plancia](https://plancia.io/), so Claude, ChatGPT, Cursor, VS Code or any MCP client can:
+MCP server for [Plancia](https://plancia.io/), so Claude Desktop, Claude Code, Cursor, VS Code or any MCP client that runs local (stdio) servers can:
 
 - **create 10-second AI video clips** from a text description (vertical 9:16 or horizontal 16:9), from **€0.07 per clip**;
 - **translate a video** in which someone speaks into Italian, English, Spanish, French, German or Portuguese, keeping the speaker's own voice, with subtitles, from **€0.96 per minute**;
@@ -165,6 +165,9 @@ Field names and states are in Italian (`lingua`, `modo`, `stato: in_corso | comp
 [Plancia](https://plancia.io/) is a web service that turns one sentence into a finished social video (script, generated scenes, voice, subtitles and editing, from 30 seconds to 10 minutes, €0.60 per minute) and translates your videos with your own voice. Long videos are made in the web app; the API covers clips and translations. The site is available in English, Italian, Spanish, French and Portuguese. Plancia is run by Altura Labs OÜ, Tallinn, Estonia.
 
 - Developer docs: <https://plancia.io/developers/>
+- Guide, AI clips from the API: <https://plancia.io/developers/clips/>
+- Guide, translate a video from the API: <https://plancia.io/developers/translation/>
+- Code examples (curl, Python, Node): <https://plancia.io/developers/examples/>
 - Plain-text API reference for language models: <https://plancia.io/sviluppatori/api.md>
 - OpenAPI 3.1: <https://plancia.io/sviluppatori/openapi.json>
 - Pricing: <https://plancia.io/pricing/>

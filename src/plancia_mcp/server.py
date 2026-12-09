@@ -1,6 +1,6 @@
 """MCP server for the Plancia API (https://plancia.io/developers/).
 
-Tools for AI assistants (Claude, ChatGPT, Cursor, VS Code...) to:
+Tools for AI assistants (Claude, Cursor, VS Code...) to:
 - create 10-second AI video clips from a text description,
 - translate a video into 6 languages keeping the speaker's voice, with optional real lip sync,
 - read prices, balance and job status, and download finished videos.
