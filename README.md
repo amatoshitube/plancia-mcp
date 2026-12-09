@@ -1,5 +1,7 @@
 # Plancia MCP server: AI video clips and video translation with lip sync
 
+[![plancia-mcp MCP server](https://glama.ai/mcp/servers/amatoshitube/plancia-mcp/badges/score.svg)](https://glama.ai/mcp/servers/amatoshitube/plancia-mcp)
+
 MCP server for [Plancia](https://plancia.io/), so Claude Desktop, Claude Code, Cursor, VS Code or any MCP client that runs local (stdio) servers can:
 
 - **create 10-second AI video clips** from a text description (vertical 9:16 or horizontal 16:9), from **€0.07 per clip**;
@@ -124,6 +126,15 @@ The image `ghcr.io/amatoshitube/plancia-mcp` runs the same server. Mount a folde
 ```
 
 The server is also listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/) as `io.github.amatoshitube/plancia-mcp`.
+
+## Try it on Glama
+
+The server is listed on Glama: <https://glama.ai/mcp/servers/amatoshitube/plancia-mcp>. There you can:
+
+- browse the server's tools and check its quality score;
+- test the server online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing it (`plancia_prices` works without a key).
+
+[![plancia-mcp MCP server](https://glama.ai/mcp/servers/amatoshitube/plancia-mcp/badges/card.svg)](https://glama.ai/mcp/servers/amatoshitube/plancia-mcp)
 
 ## Use the API directly
 
