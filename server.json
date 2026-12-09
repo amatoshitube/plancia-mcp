@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.amatoshitube/plancia-mcp",
+  "title": "Plancia",
+  "description": "AI video clips from text and video translation with real lip sync in 6 languages. Pay per use.",
+  "version": "0.1.0",
+  "websiteUrl": "https://plancia.io/developers/",
+  "repository": {
+    "url": "https://github.com/amatoshitube/plancia-mcp",
+    "source": "github"
+  },
+  "icons": [
+    { "src": "https://plancia.io/static/img/logo-plancia.svg", "mimeType": "image/svg+xml" },
+    { "src": "https://plancia.io/static/img/apple-touch-icon.png", "mimeType": "image/png", "sizes": ["180x180"] }
+  ],
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/amatoshitube/plancia-mcp:0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "PLANCIA_API_KEY",
+          "description": "Plancia API key (starts with pl_). Create it at https://plancia.io/area.html, account area > API.",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

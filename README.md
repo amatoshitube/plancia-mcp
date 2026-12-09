@@ -105,6 +105,26 @@ In `.vscode/mcp.json`:
 
 Without uv: `pip install git+https://github.com/amatoshitube/plancia-mcp` and use `plancia-mcp` as the command.
 
+### Docker
+
+The image `ghcr.io/amatoshitube/plancia-mcp` runs the same server. Mount a folder if you want `plancia_download_video` to save files on your disk (then pass an `output_path` under `/home/plancia/out`):
+
+```json
+{
+  "mcpServers": {
+    "plancia": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-e", "PLANCIA_API_KEY",
+               "-v", "/path/on/your/disk:/home/plancia/out",
+               "ghcr.io/amatoshitube/plancia-mcp"],
+      "env": { "PLANCIA_API_KEY": "pl_your_key_here" }
+    }
+  }
+}
+```
+
+The server is also listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/) as `io.github.amatoshitube/plancia-mcp`.
+
 ## Use the API directly
 
 The server is a thin layer over the public REST API. Ready-to-run examples in [`examples/`](examples/):
