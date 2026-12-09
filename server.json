@@ -3,7 +3,7 @@
   "name": "io.github.amatoshitube/plancia-mcp",
   "title": "Plancia",
   "description": "AI video clips from text and video translation with real lip sync in 6 languages. Pay per use.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://plancia.io/developers/",
   "repository": {
     "url": "https://github.com/amatoshitube/plancia-mcp",
@@ -16,7 +16,7 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/amatoshitube/plancia-mcp:0.1.0",
+      "identifier": "ghcr.io/amatoshitube/plancia-mcp:0.1.1",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         {

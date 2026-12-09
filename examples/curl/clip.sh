@@ -17,7 +17,7 @@ while true; do                      # max 30 requests per minute per key: poll e
   sleep 6
   STATE=$(curl -s "$API/v1/jobs/$ID" -H "$AUTH")
   case $(echo "$STATE" | jq -r .stato) in
-    completato) curl -s -o "clip-$ID.mp4" "$API/v1/jobs/$ID/file.mp4" -H "$AUTH"; echo "saved clip-$ID.mp4"; break ;;
+    completato) curl -sL -o "clip-$ID.mp4" "$API/v1/jobs/$ID/file.mp4" -H "$AUTH"; echo "saved clip-$ID.mp4"; break ;;
     fallito)    echo "$STATE" | jq '{stato, errore}'; echo "the charge was refunded"; exit 1 ;;
   esac
 done

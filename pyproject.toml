@@ -1,6 +1,6 @@
 [project]
 name = "plancia-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP server for Plancia: 10-second AI video clips and video translation with real lip sync, pay per second in EUR, no subscription."
 readme = "README.md"
 requires-python = ">=3.10"

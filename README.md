@@ -147,7 +147,8 @@ curl -X POST https://plancia.io/v1/traduzioni \
 
 # poll the job until "stato" is "completato", then download the MP4
 curl https://plancia.io/v1/jobs/JOB_ID -H "Authorization: Bearer $PLANCIA_API_KEY"
-curl -o video.mp4 https://plancia.io/v1/jobs/JOB_ID/file.mp4 -H "Authorization: Bearer $PLANCIA_API_KEY"
+# -L: the file is served from storage through a temporary link (HTTP 302)
+curl -L -o video.mp4 https://plancia.io/v1/jobs/JOB_ID/file.mp4 -H "Authorization: Bearer $PLANCIA_API_KEY"
 ```
 
 Field names and states are in Italian (`lingua`, `modo`, `stato: in_corso | completato | fallito`), error codes in English.

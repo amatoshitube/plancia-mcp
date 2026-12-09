@@ -28,7 +28,7 @@ except ImportError:  # mcp 1.x
 __all__ = ["server", "main"]
 
 BASE_URL = os.environ.get("PLANCIA_API_URL", "https://plancia.io").rstrip("/")
-USER_AGENT = "plancia-mcp/0.1.0 (+https://github.com/amatoshitube/plancia-mcp)"
+USER_AGENT = "plancia-mcp/0.1.1 (+https://github.com/amatoshitube/plancia-mcp)"
 POLL_SECONDS = 6          # the API allows 30 requests per minute per key: stay well below
 LANGUAGES = ("it", "en", "es", "fr", "de", "pt")
 
@@ -197,7 +197,9 @@ async def plancia_download_video(job_id: str, output_path: str) -> dict[str, Any
         out = out / f"{job_id}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
     async with httpx.AsyncClient(base_url=BASE_URL, timeout=300.0) as client:
-        async with client.stream("GET", f"/v1/jobs/{job_id}/file.mp4", headers=_headers()) as r:
+        # The file is served from storage through a temporary link (302): httpx follows it and
+        # drops the API key on the way, since the storage host is a different origin.
+        async with client.stream("GET", f"/v1/jobs/{job_id}/file.mp4", headers=_headers(), follow_redirects=True) as r:
             if r.status_code != 200:
                 body = (await r.aread()).decode("utf-8", "ignore")
                 raise PlanciaError(r.status_code, "DOWNLOAD_FAILED", body[:200])

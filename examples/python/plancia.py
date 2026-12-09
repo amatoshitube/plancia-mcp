@@ -49,10 +49,23 @@ def wait(job_id: str, every: float) -> dict:
         time.sleep(every)
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
 def download(job_id: str, filename: str) -> None:
     req = urllib.request.Request(f"{API}/v1/jobs/{job_id}/file.mp4",
                                  headers={"Authorization": "Bearer " + os.environ["PLANCIA_API_KEY"], "User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=300) as r, open(filename, "wb") as f:
+    try:
+        r = urllib.request.build_opener(_NoRedirect).open(req, timeout=300)
+    except urllib.error.HTTPError as e:
+        if e.code not in (301, 302, 303, 307, 308):
+            raise
+        # The file is served from storage through a temporary link: follow it WITHOUT the API key
+        # (urllib would forward the Authorization header, and the storage refuses two credentials).
+        r = urllib.request.urlopen(urllib.request.Request(e.headers["Location"], headers={"User-Agent": UA}), timeout=300)
+    with r, open(filename, "wb") as f:
         while chunk := r.read(1 << 16):
             f.write(chunk)
     print("saved", filename)
