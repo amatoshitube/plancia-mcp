@@ -46,7 +46,7 @@ Example: a 3-minute video costs €2.88 translated, €3.24 with timed voice and
 
 ## Setup
 
-1. Create an account on [plancia.io](https://plancia.io/area.html#registrati) (new accounts get a €0.50 welcome credit) and top up from €6 if you need more. Credits are 1:1 in euro and never expire.
+1. Create an account on [plancia.io](https://plancia.io/area.html#registrati) (new accounts get a €0.60 welcome credit) and top up from €6 if you need more. Credits are 1:1 in euro and never expire.
 2. In the account area open **API** and create a key. Keys start with `pl_` and are shown only once.
 3. Add the server to your MCP client. It runs with [uv](https://docs.astral.sh/uv/), no manual install needed.
 
