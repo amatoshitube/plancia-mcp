@@ -1,4 +1,6 @@
 # Plancia MCP server: AI video clips and video translation with lip sync
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-amatoshitube-plancia-mcp-532fa240/badge.svg)](https://www.tensorblock.co/mcp/servers/github-amatoshitube-plancia-mcp-532fa240)
+
 
 [![plancia-mcp MCP server](https://glama.ai/mcp/servers/amatoshitube/plancia-mcp/badges/score.svg)](https://glama.ai/mcp/servers/amatoshitube/plancia-mcp)
 
